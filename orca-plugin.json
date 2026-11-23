@@ -1,0 +1,91 @@
+{
+  "manifestVersion": 2,
+  "id": "designmd",
+  "name": "DESIGN.md",
+  "version": "0.1.0",
+  "description": "Lint the workspace's DESIGN.md with Google's design.md linter, preview its colors, type, spacing and components, see what changed since the last commit, and export the tokens to Tailwind or DTCG.",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "designmd",
+        "title": "DESIGN.md",
+        "icon": "file-text",
+        "entry": "src/panel.html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "designmd.lint",
+        "title": "DESIGN.md: Lint",
+        "when": "workspace"
+      },
+      {
+        "id": "designmd.export",
+        "title": "DESIGN.md: Export Tokens",
+        "when": "workspace"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "designFile",
+        "title": "DESIGN.md path",
+        "description": "Relative to the workspace folder. Leave empty to find it: DESIGN.md at the root, else docs/DESIGN.md in any folder.",
+        "type": "string",
+        "default": "",
+        "placeholder": "docs/DESIGN.md"
+      },
+      {
+        "key": "agent",
+        "title": "Agent for \"Fix with agent\"",
+        "description": "Which agent CLI Orca starts to fix or create the DESIGN.md.",
+        "type": "string",
+        "default": "claude",
+        "enum": ["claude", "codex", "opencode", "gemini", "cursor", "copilot"],
+        "enumLabels": ["Claude Code", "Codex", "OpenCode", "Gemini CLI", "Cursor", "GitHub Copilot"]
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "designmd",
+        "text": "DESIGN.md",
+        "icon": "file-text",
+        "tooltip": "DESIGN.md: press to lint this workspace",
+        "command": "designmd.lint"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "terminal:read"
+    },
+    {
+      "kind": "terminal:send"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
