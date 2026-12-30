@@ -2,8 +2,14 @@
   "manifestVersion": 2,
   "id": "designmd",
   "name": "DESIGN.md",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lint the workspace's DESIGN.md with Google's design.md linter, preview its colors, type, spacing and components, see what changed since the last commit, and export the tokens to Tailwind or DTCG.",
+  "icon": "assets/icon.png",
+  "cover": { "path": "assets/cover.png", "alt": "DESIGN.md icon and its sidebar panel on the blue brand background" },
+  "screenshots": [
+    { "path": "assets/screenshot-light.png", "alt": "DESIGN.md panel in light theme" },
+    { "path": "assets/screenshot-dark.png", "alt": "DESIGN.md panel in dark theme" }
+  ],
   "engines": {
     "orca": ">=1.4.259"
   },
